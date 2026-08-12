@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 5 English Vocabulary Assessment - Units 1 & 2</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+            background-color: #f8fafc;
+        }
+        .amharic-text {
+            font-family: 'Noto Sans Ethiopic', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- TOP HEADER / NAVBAR -->
+    <header class="bg-indigo-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-amber-400 text-indigo-950 p-2 rounded-lg font-black text-xl flex items-center justify-center w-10 h-10 shadow">
+                    G5
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight">Grade 5 English Assessment</h1>
+                    <p class="text-xs text-indigo-200">Units 1 & 2: Vocabulary Assessment (65 Marks)</p>
+                </div>
+            </div>
+
+            <!-- Narrator Controls & Progress -->
+            <div class="flex items-center space-x-3">
+                <!-- Narrator Toggle Button -->
+                <button id="narratorBtn" onclick="toggleNarrator()" class="flex items-center space-x-2 bg-indigo-800 hover:bg-indigo-700 text-indigo-100 text-xs sm:text-sm px-3 py-1.5 rounded-lg border border-indigo-700 transition shadow-sm">
+                    <i class="fas me-1 fa-volume-high text-amber-400" id="narratorIcon"></i>
+                    <span id="narratorStatus" class="hidden sm:inline">British Narrator: Ready</span>
+                </button>
+                <div id="quizProgressBadge" class="hidden bg-indigo-950 text-indigo-200 text-xs px-3 py-1.5 rounded-full font-semibold border border-indigo-800">
+                    Q: <span id="currentQNum">1</span> / 65
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
+
+        <!-- SCREEN 1: WELCOME & STUDENT IDENTIFICATION -->
+        <div id="welcomeScreen" class="max-w-2xl mx-auto w-full bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-800 to-indigo-600 p-6 text-white text-center">
+                <span class="bg-amber-400 text-indigo-950 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full inline-block mb-2">Interactive Examination</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">Student Identification</h2>
+                <p class="text-indigo-100 text-sm mt-1">Please enter your details below to start the exam</p>
+            </div>
+
+            <form id="startForm" onsubmit="startExam(event)" class="p-6 sm:p-8 space-y-5">
+                <div>
+                    <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1">Full Name <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400"><i class="fas fa-user"></i></span>
+                        <input type="text" id="studentName" required placeholder="e.g. Abebe Bikila" class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 text-sm outline-none transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="studentID" class="block text-sm font-semibold text-slate-700 mb-1">ID Number <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400"><i class="fas fa-id-card"></i></span>
+                            <input type="text" id="studentID" required placeholder="e.g. ST-2026-045" class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 text-sm outline-none transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="gradeSection" class="block text-sm font-semibold text-slate-700 mb-1">Grade & Section <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400"><i class="fas fa-graduation-cap"></i></span>
+                            <input type="text" id="gradeSection" required placeholder="e.g. Grade 5 A" class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 text-sm outline-none transition">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg text-amber-900 text-xs sm:text-sm space-y-1">
+                    <p class="font-bold flex items-center"><i class="fas fa-info-circle me-2 text-amber-600"></i> Assessment Overview:</p>
+                    <ul class="list-disc list-inside space-y-0.5 text-slate-700 ml-1">
+                        <li><strong>Part I:</strong> Multiple Choice (33 Items - 33 Marks)</li>
+                        <li><strong>Part II:</strong> Fill in the Blank (15 Items - 15 Marks)</li>
+                        <li><strong>Part III:</strong> Matching Items (17 Items - 17 Marks)</li>
+                        <li><strong>Total Score:</strong> 65 Marks</li>
+                        <li><strong>Features:</strong> Audio Narration, Instant Feedback & Bilingual Explanations (EN/AM)</li>
+                    </ul>
+                </div>
+
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center space-x-2 text-base">
+                    <span>Start Exam Now</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- SCREEN 2: ACTIVE QUIZ CONTAINER -->
+        <div id="quizScreen" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+            
+            <!-- LEFT COLUMN: QUESTION CARD (3 Cols) -->
+            <div class="lg:col-span-3 space-y-6">
+                
+                <!-- QUESTION CONTAINER -->
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden transition-all">
+                    
+                    <!-- Card Header -->
+                    <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center space-x-2">
+                            <span id="partBadge" class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full border border-indigo-200">
+                                Part I: Multiple Choice
+                            </span>
+                            <span class="text-xs font-bold text-slate-500">Question <span id="qDisplayNum">1</span> of 65</span>
+                        </div>
+                        
+                        <div class="flex items-center space-x-2">
+                            <!-- Speak Question Button -->
+                            <button onclick="readCurrentQuestion()" title="Listen with British Female Narrator" class="text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 p-2 rounded-lg transition text-sm flex items-center space-x-1 border border-indigo-200">
+                                <i class="fas fa-volume-high"></i>
+                                <span class="text-xs font-semibold hidden sm:inline">Listen</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question Body -->
+                    <div class="p-6 sm:p-8 space-y-6">
+                        
+                        <div id="questionText" class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed">
+                            Loading question...
+                        </div>
+
+                        <!-- OPTIONS / INPUT AREA -->
+                        <div id="optionsContainer" class="space-y-3">
+                            <!-- Dynamically generated choice buttons or selects -->
+                        </div>
+
+                        <!-- INSTANT FEEDBACK & EXPLANATION BOX -->
+                        <div id="explanationBox" class="hidden rounded-xl p-5 border text-sm space-y-3 transition-all animate-fade-in">
+                            <div class="flex items-center space-x-2 font-bold text-base" id="feedbackTitle">
+                                <!-- Banner populated dynamically -->
+                            </div>
+                            
+                            <div class="space-y-2 pt-2 border-t border-slate-200">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 block mb-0.5">English Explanation:</span>
+                                    <p id="englishExplanation" class="text-slate-700 leading-relaxed font-medium"></p>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 block mb-0.5 amharic-text">አማርኛ ማብራሪያ (Amharic):</span>
+                                    <p id="amharicExplanation" class="text-slate-700 leading-relaxed amharic-text font-medium"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Card Footer Navigation -->
+                    <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex items-center justify-between">
+                        <button id="backBtn" onclick="navigateQuestion(-1)" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg text-sm transition flex items-center space-x-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i class="fas fa-chevron-left"></i>
+                            <span>Back</span>
+                        </button>
+
+                        <div class="flex items-center space-x-2">
+                            <button id="nextBtn" onclick="navigateQuestion(1)" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg text-sm shadow transition flex items-center space-x-1.5">
+                                <span>Next / Skip</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+
+                            <button id="submitExamBtn" onclick="confirmSubmitExam()" class="hidden px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-sm shadow transition flex items-center space-x-1.5">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Submit Exam</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: QUESTION PALETTE & WORD BANK (1 Col) -->
+            <div class="space-y-6">
+                
+                <!-- WORD BANK BOX (Only visible during Part II) -->
+                <div id="wordBankCard" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-amber-900 text-sm flex items-center">
+                            <i class="fas fa-layer-group me-2 text-amber-600"></i> Part II Word Bank
+                        </h3>
+                        <button onclick="reshuffleWordBank()" class="text-xs bg-amber-200 hover:bg-amber-300 text-amber-900 font-semibold px-2.5 py-1 rounded transition flex items-center space-x-1" title="Reshuffle words to avoid clues">
+                            <i class="fas fa-random text-xs"></i>
+                            <span>Shuffle</span>
+                        </button>
+                    </div>
+                    <p class="text-xs text-amber-800">Choose words from this bank to fill in the blanks:</p>
+                    <div id="wordBankList" class="flex flex-wrap gap-1.5">
+                        <!-- Words injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- QUESTION NAVIGATOR GRID -->
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-slate-800 text-sm flex items-center">
+                            <i class="fas fa-th me-2 text-indigo-600"></i> Question Navigator
+                        </h3>
+                        <span class="text-xs text-slate-500"><span id="answeredCount">0</span>/65 Answered</span>
+                    </div>
+
+                    <!-- Filter / Section Jump -->
+                    <div class="grid grid-cols-3 gap-1 text-[11px] font-semibold text-center">
+                        <button onclick="jumpToPart(1)" class="bg-slate-100 hover:bg-indigo-50 text-slate-700 py-1.5 rounded border border-slate-200">Part I (1-33)</button>
+                        <button onclick="jumpToPart(34)" class="bg-slate-100 hover:bg-indigo-50 text-slate-700 py-1.5 rounded border border-slate-200">Part II (34-48)</button>
+                        <button onclick="jumpToPart(49)" class="bg-slate-100 hover:bg-indigo-50 text-slate-700 py-1.5 rounded border border-slate-200">Part III (49-65)</button>
+                    </div>
+
+                    <!-- Scrollable Grid -->
+                    <div id="questionGrid" class="grid grid-cols-5 gap-2 max-h-64 overflow-y-auto custom-scrollbar p-1">
+                        <!-- 65 Question buttons dynamically generated -->
+                    </div>
+
+                    <div class="flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-100 pt-3">
+                        <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block me-1"></span> Correct</span>
+                        <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block me-1"></span> Incorrect</span>
+                        <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 border border-slate-400 inline-block me-1"></span> Unanswered</span>
+                    </div>
+                </div>
+
+                <!-- SUBMIT BUTTON CARD -->
+                <div class="bg-indigo-900 text-white p-5 rounded-2xl shadow-md space-y-3">
+                    <h4 class="font-bold text-sm text-indigo-100">Ready to finish?</h4>
+                    <p class="text-xs text-indigo-300">Clicking submit will finalize your answers and compute your total mark out of 65.</p>
+                    <button onclick="confirmSubmitExam()" class="w-full bg-amber-400 hover:bg-amber-500 text-indigo-950 font-extrabold py-2.5 px-4 rounded-xl shadow transition text-sm flex items-center justify-center space-x-2">
+                        <i class="fas fa-check-double"></i>
+                        <span>Submit Final Examination</span>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SCREEN 3: RESULTS DASHBOARD & TEACHER SUMMARY -->
+        <div id="resultsScreen" class="hidden max-w-4xl mx-auto w-full space-y-6">
+            
+            <!-- SCORE HEADER CARD -->
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="bg-indigo-900 text-white p-6 sm:p-8 text-center relative overflow-hidden">
+                    <div class="relative z-10 space-y-2">
+                        <span class="bg-indigo-800 text-indigo-200 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-indigo-700">Official Result Sheet</span>
+                        <h2 id="resStudentName" class="text-2xl sm:text-3xl font-extrabold">Student Name</h2>
+                        <p id="resStudentDetails" class="text-indigo-200 text-xs sm:text-sm">ID: ST-12345 | Grade 5 Section A | Date: Aug 12, 2026</p>
+                        
+                        <div class="py-6 flex flex-col items-center justify-center">
+                            <div class="inline-flex items-baseline space-x-2 bg-indigo-950/80 px-8 py-4 rounded-2xl border border-indigo-800 shadow-inner">
+                                <span id="resScoreNum" class="text-5xl sm:text-6xl font-black text-amber-400">0</span>
+                                <span class="text-2xl font-bold text-indigo-300">/ 65 Marks</span>
+                            </div>
+                            <div id="resBadge" class="mt-3 inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wide">
+                                PASS / FAIL
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PARTIAL BREAKDOWN GRID -->
+                <div class="p-6 bg-slate-50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-bold text-slate-500 uppercase">Part I: Multiple Choice</p>
+                        <p id="scorePart1" class="text-xl font-extrabold text-indigo-600 mt-1">0 / 33</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-bold text-slate-500 uppercase">Part II: Fill in Blank</p>
+                        <p id="scorePart2" class="text-xl font-extrabold text-indigo-600 mt-1">0 / 15</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                        <p class="text-xs font-bold text-slate-500 uppercase">Part III: Matching</p>
+                        <p id="scorePart3" class="text-xl font-extrabold text-indigo-600 mt-1">0 / 17</p>
+                    </div>
+                </div>
+
+                <!-- ACTIONS & EMAIL TEACHER BUTTON -->
+                <div class="p-6 bg-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <button onclick="sendScoreEmail()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg transition flex items-center justify-center space-x-2 text-sm">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Email Results to Teacher (mesayferedegn2@gmail.com)</span>
+                    </button>
+
+                    <div class="flex items-center space-x-3 w-full sm:w-auto">
+                        <button onclick="copyResultsSummary()" class="flex-1 sm:flex-initial bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-3 px-4 rounded-xl transition text-sm flex items-center justify-center space-x-1">
+                            <i class="fas fa-copy"></i>
+                            <span>Copy Summary</span>
+                        </button>
+                        <button onclick="location.reload()" class="flex-1 sm:flex-initial bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-semibold py-3 px-4 rounded-xl transition text-sm flex items-center justify-center space-x-1">
+                            <i class="fas fa-redo"></i>
+                            <span>Retake Exam</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DETAILED ITEM-BY-ITEM REVIEW BOARD -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 space-y-4">
+                <h3 class="text-xl font-extrabold text-slate-800 border-b border-slate-200 pb-3 flex items-center">
+                    <i class="fas fa-clipboard-check text-indigo-600 me-2"></i> Comprehensive Question Review
+                </h3>
+                <div id="reviewList" class="space-y-4 max-h-[600px] overflow-y-auto custom-scrollbar pr-2">
+                    <!-- Dynamic review items generated here -->
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-4 px-6 text-center text-xs mt-auto">
+        <p>Grade 5 English Examination | Units 1 & 2 Vocabulary Assessment | Interactive Instructional System</p>
+    </footer>
+
+    <!-- JAVASCRIPT EXAM LOGIC -->
+    <script>
+        // GLOBAL QUESTION DATASET (65 Total Items)
+        const rawQuestions = [
+            // PART I: MULTIPLE CHOICE (1-33)
+            {
+                id: 1, part: "Part I: Multiple Choice", type: "mc",
+                question: "1. A ________ holiday or festival is celebrated across the entire country.",
+                options: ["localized", "nationwide", "private", "seasonal"],
+                correct: "nationwide",
+                english: "'Nationwide' means extending throughout an entire nation or country.",
+                amharic: "'Nationwide' ማለት አገር አቀፍ ማለት ሲሆን፣ በመላው አገሪቱ የሚከበርን በዓል ይገልጻል።"
+            },
+            {
+                id: 2, part: "Part I: Multiple Choice", type: "mc",
+                question: "2. The prime minister gave a ________ speech that was broadcast everywhere in the nation.",
+                options: ["nationwide", "arid", "parched", "raw"],
+                correct: "nationwide",
+                english: "'Nationwide' refers to something occurring or distributed throughout the whole country.",
+                amharic: "'Nationwide' በመላው አገር የተሰራጨን ንግግር ያመለክታል።"
+            },
+            {
+                id: 3, part: "Part I: Multiple Choice", type: "mc",
+                question: "3. In diplomacy, ambassadors ________ their respective motherlands.",
+                options: ["consume", "slaughter", "represent", "irrigate"],
+                correct: "represent",
+                english: "'Represent' means to act or speak for someone or a country officially.",
+                amharic: "'Represent' ማለት መወከል ማለት ሲሆን፣ አምባሳደሮች አገራቸውን ይወክላሉ።"
+            },
+            {
+                id: 4, part: "Part I: Multiple Choice", type: "mc",
+                question: "4. The red stripes on the national flag ________ the sacrifice of heroes.",
+                options: ["utilize", "stand for", "desiccate", "rely on"],
+                correct: "stand for",
+                english: "'Stand for' is a phrasal verb meaning to represent or symbolize.",
+                amharic: "'Stand for' ማለት መወከል ወይም መግለጽ (ማመልከት) ማለት ነው።"
+            },
+            {
+                id: 5, part: "Part I: Multiple Choice", type: "mc",
+                question: "5. Students who work hard and stay disciplined ________ praise and recognition.",
+                options: ["deserve", "scorch", "cultivate", "usher"],
+                correct: "deserve",
+                english: "'Deserve' means to be worthy of or earn something due to merit.",
+                amharic: "'Deserve' ማለት የሚገባው መሆን ወይም ምስጋና የሚገባቸው መሆንን ያሳያል።"
+            },
+            {
+                id: 6, part: "Part I: Multiple Choice", type: "mc",
+                question: "6. She performed so well in her exams that her merit was ________ of an award.",
+                options: ["empty", "worthy", "parched", "arid"],
+                correct: "worthy",
+                english: "'Worthy' means having adequate value or merit to receive something.",
+                amharic: "'Worthy' ማለት የሚገባው / ብቁ የሆነ ማለት ነው።"
+            },
+            {
+                id: 7, part: "Part I: Multiple Choice", type: "mc",
+                question: "7. During harvest season, farmers have ________ of fresh fruit and vegetables.",
+                options: ["drought", "shortage", "abundance", "reliance"],
+                correct: "abundance",
+                english: "'Abundance' means a very large quantity or plentiful supply.",
+                amharic: "'Abundance' ማለት በብዛት ወይም በትርፍ ማግኘት ማለት ነው።"
+            },
+            {
+                id: 8, part: "Part I: Multiple Choice", type: "mc",
+                question: "8. There is ________ of water in the lake after the heavy rainy season.",
+                options: ["desert", "element", "plenty", "investment"],
+                correct: "plenty",
+                english: "'Plenty' indicates a large or sufficient amount of something.",
+                amharic: "'Plenty' ማለት በቂ ወይም ብዙ ማለት ነው።"
+            },
+            {
+                id: 9, part: "Part I: Multiple Choice", type: "mc",
+                question: "9. Patience is an essential ________ of a great teacher.",
+                options: ["element", "irrigation", "reliance", "slaughter"],
+                correct: "element",
+                english: "'Element' refers to an essential characteristic or component.",
+                amharic: "'Element' ማለት አስፈላጊ አካል፣ ባህሪ ወይም ክፍለ-ነገር ማለት ነው።"
+            },
+            {
+                id: 10, part: "Part I: Multiple Choice", type: "mc",
+                question: "10. Language practice is a key component of English lessons. Here, 'component' means:",
+                options: ["bouquet", "feature", "investment", "drought"],
+                correct: "feature",
+                english: "'Component' means a part or element of a larger whole, synonymous with 'feature'.",
+                amharic: "'Component' ማለት ክፍለ-ነገር ወይም ባህሪ (feature) ማለት ነው።"
+            },
+            {
+                id: 11, part: "Part I: Multiple Choice", type: "mc",
+                question: "11. Before the big holiday, families ________ cattle to prepare fresh meat for the feast.",
+                options: ["cultivate", "slaughter", "utilize", "usher"],
+                correct: "slaughter",
+                english: "'Slaughter' means killing animals for food preparation.",
+                amharic: "'Slaughter' ማለት ለምግብነት ከብቶችን ማረድ ማለት ነው።"
+            },
+            {
+                id: 12, part: "Part I: Multiple Choice", type: "mc",
+                question: "12. The word 'slaughter' in the context of food preparation means:",
+                options: ["planting crops", "butchering animals", "watering land", "harvesting wheat"],
+                correct: "butchering animals",
+                english: "'Slaughter' specifically refers to butchering animals for consumption.",
+                amharic: "'Slaughter' እንስሳትን ማረድ (butchering animals) ማለት ነው።"
+            },
+            {
+                id: 13, part: "Part I: Multiple Choice", type: "mc",
+                question: "13. To bake a delicious Ethiopian bread, you must gather all necessary ________.",
+                options: ["deserts", "ingredients", "droughts", "reliances"],
+                correct: "ingredients",
+                english: "'Ingredients' are items combined to make a particular dish.",
+                amharic: "'Ingredients' ማለት ለምግብ ዝግጅት የሚያስፈልጉ ንጥረ ነገሮች ማለት ነው።"
+            },
+            {
+                id: 14, part: "Part I: Multiple Choice", type: "mc",
+                question: "14. Spices and flour are basic ________ for traditional cooking.",
+                options: ["components", "irks", "investments", "parches"],
+                correct: "components",
+                english: "'Components' are constituent parts of a mixture or culinary recipe.",
+                amharic: "'Components' ማለት መሰረታዊ ክፍሎች ወይም ንጥረ ነገሮች ማለት ነው።"
+            },
+            {
+                id: 15, part: "Part I: Multiple Choice", type: "mc",
+                question: "15. The New Year celebration will ________ in an era of peace and prosperity.",
+                options: ["desiccate", "usher", "consume", "scorch"],
+                correct: "usher",
+                english: "'Usher' (often used with 'in') means to mark the start of something new.",
+                amharic: "'Usher' ማለት አዲስ ዘመንን መጀመር፣ መምራት ወይም ማስገባት ማለት ነው።"
+            },
+            {
+                id: 16, part: "Part I: Multiple Choice", type: "mc",
+                question: "16. Guides were appointed to ________ the guests into the main hall.",
+                options: ["herald", "drought", "cultivate", "parch"],
+                correct: "herald",
+                english: "'Herald' means to announce, signal or usher in guests to a location.",
+                amharic: "'Herald' እንግዶችን መምራትና ማስገባት ማለት ነው።"
+            },
+            {
+                id: 17, part: "Part I: Multiple Choice", type: "mc",
+                question: "17. Every ________ in the village gathered to celebrate the successful harvest.",
+                options: ["household", "arid", "reliance", "irrigation"],
+                correct: "household",
+                english: "'Household' refers to a house and its occupants regarded as a unit.",
+                amharic: "'Household' ማለት የመንደሩ ቤተሰብ ወይም የቤት አካል ማለት ነው።"
+            },
+            {
+                id: 18, part: "Part I: Multiple Choice", type: "mc",
+                question: "18. Cleaning appliances and living room furniture are common ________ items.",
+                options: ["investment", "domestic", "parched", "scorching"],
+                correct: "domestic",
+                english: "'Domestic' relates to the running of a home or household items.",
+                amharic: "'Domestic' ማለት የቤት ውስጥ ወይም የቤተሰብ እቃዎችን ያመለክታል።"
+            },
+            {
+                id: 19, part: "Part I: Multiple Choice", type: "mc",
+                question: "19. The children presented their mother with a beautiful ________ of yellow flowers.",
+                options: ["reliance", "bunch", "irrigation", "drought"],
+                correct: "bunch",
+                english: "'Bunch' refers to a grouping of things, such as a bouquet of flowers.",
+                amharic: "'Bunch' ማለት የአበባ ስብስብ ወይም እቅፍ (bouquet) ማለት ነው።"
+            },
+            {
+                id: 20, part: "Part I: Multiple Choice", type: "mc",
+                question: "20. A ________ of flowers is also commonly called a bouquet.",
+                options: ["cluster", "desert", "component", "spell"],
+                correct: "cluster",
+                english: "'Cluster' means a group of similar things positioned close together.",
+                amharic: "'Cluster' የአበቦች ስብስብ (bouquet) ማለት ነው።"
+            },
+            {
+                id: 21, part: "Part I: Multiple Choice", type: "mc",
+                question: "21. In dry seasons, farmers depend on artificial ________ to water their crops.",
+                options: ["drought", "irrigation", "reliance", "scorched"],
+                correct: "irrigation",
+                english: "'Irrigation' is the artificial application of water to land for crops.",
+                amharic: "'Irrigation' ማለት ሰው ሰራሽ የመስኖ ውሃ አቅርቦት ማለት ነው።"
+            },
+            {
+                id: 22, part: "Part I: Multiple Choice", type: "mc",
+                question: "22. Artificial watering of farmland using pipes and canals is known as:",
+                options: ["desiccation", "investment", "irrigation", "butchering"],
+                correct: "irrigation",
+                english: "'Irrigation' is supplying water to land or crops by artificial channels.",
+                amharic: "'Irrigation' ቦዮችንና ቱቦዎችን በመጠቀም እርሻን በውሃ የማርካት ዘዴ (መስኖ) ነው።"
+            },
+            {
+                id: 23, part: "Part I: Multiple Choice", type: "mc",
+                question: "23. We should ________ solar energy to produce clean electricity.",
+                options: ["consume", "utilize", "scorch", "drought"],
+                correct: "utilize",
+                english: "'Utilize' means to make practical and effective use of a resource.",
+                amharic: "'Utilize' ማለት የፀሐይ ኃይልን በአግባቡ መጠቀም ማለት ነው።"
+            },
+            {
+                id: 24, part: "Part I: Multiple Choice", type: "mc",
+                question: "24. The word 'utilize' is closest in meaning to:",
+                options: ["waste", "employ", "destroy", "dry"],
+                correct: "employ",
+                english: "'Employ' means to make use of, which is synonymous with 'utilize'.",
+                amharic: "'Utilize' እና 'employ' ሁለቱም መጠቀም / በሥራ ላይ ማዋል ማለት ናቸው።"
+            },
+            {
+                id: 25, part: "Part I: Multiple Choice", type: "mc",
+                question: "25. Ethiopia's heavy ________ on rain-fed agriculture can be risky during dry years.",
+                options: ["reliance", "element", "usher", "bunch"],
+                correct: "reliance",
+                english: "'Reliance' means dependence on or trust in someone or something.",
+                amharic: "'Reliance' ማለት በዝናብ ላይ ሙሉ በሙሉ ጥገኝነት ማለት ነው።"
+            },
+            {
+                id: 26, part: "Part I: Multiple Choice", type: "mc",
+                question: "26. Modern farmers try to reduce complete ________ on unpredictable rainfall.",
+                options: ["trust", "dependence", "investment", "feature"],
+                correct: "dependence",
+                english: "'Dependence' is the state of relying on or needing something.",
+                amharic: "'Dependence' ጥገኝነት (reliance) ማለት ነው።"
+            },
+            {
+                id: 27, part: "Part I: Multiple Choice", type: "mc",
+                question: "27. Agricultural workers work hard to ________ corn, wheat, and teff.",
+                options: ["cultivate", "scorch", "usher", "slaughter"],
+                correct: "cultivate",
+                english: "'Cultivate' means to prepare and use land for growing crops.",
+                amharic: "'Cultivate' ማለት ሰብሎችን ማረስና ማልማት ማለት ነው።"
+            },
+            {
+                id: 28, part: "Part I: Multiple Choice", type: "mc",
+                question: "28. To 'cultivate' land means to:",
+                options: ["burn it", "farm and grow crops on it", "leave it dry", "butcher livestock"],
+                correct: "farm and grow crops on it",
+                english: "'Cultivate' explicitly means preparing land and growing crops on it.",
+                amharic: "'Cultivate' መሬትን ማረስና ሰብል ማልማት ማለት ነው።"
+            },
+            {
+                id: 29, part: "Part I: Multiple Choice", type: "mc",
+                question: "29. Large vehicles ________ a lot of fuel when driving up steep mountains.",
+                options: ["usher", "consume", "cultivate", "represent"],
+                correct: "consume",
+                english: "'Consume' means to use up a resource such as fuel or energy.",
+                amharic: "'Consume' ማለት ነዳጅን በከፍተኛ መጠን መጠቀም/መጨረስ ማለት ነው።"
+            },
+            {
+                id: 30, part: "Part I: Multiple Choice", type: "mc",
+                question: "30. Building a modern dam requires a huge financial ________ from the state.",
+                options: ["investment", "drought", "ingredient", "cluster"],
+                correct: "investment",
+                english: "'Investment' refers to committing money or resources to gain future benefit.",
+                amharic: "'Investment' ማለት የገንዘብ ወይም የካፒታል ኢንቨስትመንት (መዋዕለ ነዋይ) ማለት ነው።"
+            },
+            {
+                id: 31, part: "Part I: Multiple Choice", type: "mc",
+                question: "31. Capital expenditure put into farming equipment is an essential ________.",
+                options: ["reliance", "funding", "arid", "parched"],
+                correct: "funding",
+                english: "'Funding' means money provided for a particular purpose or investment.",
+                amharic: "'Funding' የገንዘብ ድጋፍ ወይም የካፒታል ወጪ ነው::"
+            },
+            {
+                id: 32, part: "Part I: Multiple Choice", type: "mc",
+                question: "32. Lands that receive very little annual rainfall are described as ________ regions.",
+                options: ["abundant", "arid", "household", "lush"],
+                correct: "arid",
+                english: "'Arid' describes land having little or no rain; extremely dry.",
+                amharic: "'Arid' ማለት በጣም ደረቅና ዝናብ የሌለው አካባቢ ማለት ነው።"
+            },
+            {
+                id: 33, part: "Part I: Multiple Choice", type: "mc",
+                question: "33. A region that is partially dry and experiences limited rainfall is called ________.",
+                options: ["scorching", "semi-arid", "desiccated", "plentiful"],
+                correct: "semi-arid",
+                english: "'Semi-arid' describes a region with light rainfall, dry but not completely arid.",
+                amharic: "'Semi-arid' ማለት በከፊል ደረቅ የሆነ አየር ጠባይ ማለት ነው።"
+            },
+
+            // PART II: FILL IN THE BLANK (34-48)
+            {
+                id: 34, part: "Part II: Fill in the Blank", type: "fill",
+                question: "1. The midday sun was extremely hot and _____________, making everyone seek shade under the trees.",
+                correct: "Scorching",
+                english: "'Scorching' means extremely hot or burning.",
+                amharic: "'Scorching' የሚለበልብ ወይም በጣም ሞቃት የሆነን የፀሐይ ሙቀት ይገልጻል።"
+            },
+            {
+                id: 35, part: "Part II: Fill in the Blank", type: "fill",
+                question: "2. After trekking across the dry valley, the weary travelers were extremely thirsty and had _____________ lips.",
+                correct: "Parched",
+                english: "'Parched' means dried out with heat or extremely thirsty.",
+                amharic: "'Parched' በጥማት ምክንያት የደረቀን ከናፍር ያመለክታል።"
+            },
+            {
+                id: 36, part: "Part II: Fill in the Blank", type: "fill",
+                question: "3. Without water for days, the plants became completely dried out and _____________.",
+                correct: "Desiccated",
+                english: "'Desiccated' means having had all moisture removed; completely dried out.",
+                amharic: "'Desiccated' ሙሉ በሙሉ የደረቀ ወይም እርጥበት ያጣ ማለት ነው።"
+            },
+            {
+                id: 37, part: "Part II: Fill in the Blank", type: "fill",
+                question: "4. A severe prolonged period without rainfall, known as a _____________, can cause severe crop failure.",
+                correct: "Drought",
+                english: "'Drought' is a prolonged period of abnormally low rainfall leading to a shortage of water.",
+                amharic: "'Drought' ለረጅም ጊዜ የሚከሰት የዝናብ እጥረት (ድርቅ) ነው።"
+            },
+            {
+                id: 38, part: "Part II: Fill in the Blank", type: "fill",
+                question: "5. The Sahara is a vast _____________ characterized by sand dunes and dry wastelands.",
+                correct: "Desert",
+                english: "'Desert' refers to a barren area of landscape where little precipitation occurs.",
+                amharic: "'Desert' አሸዋማና ደረቅ የሆነ የበረሃ ቦታ ነው።"
+            },
+            {
+                id: 39, part: "Part II: Fill in the Blank", type: "fill",
+                question: "6. The news of the national holiday was broadcast _____________ across all radio channels.",
+                correct: "Nationwide",
+                english: "'Nationwide' means extending or reaching throughout the whole nation.",
+                amharic: "'Nationwide' በአገሪቱ በሙሉ የተሰራጨን መረጃ ይገልጻል።"
+            },
+            {
+                id: 40, part: "Part II: Fill in the Blank", type: "fill",
+                question: "7. Elected leaders must _____________ the voices and interests of their community members.",
+                correct: "Represent",
+                english: "'Represent' means to speak and act on behalf of a community or group.",
+                amharic: "'Represent' የህዝብን ድምፅና ፍላጎት መወከል ማለት ነው።"
+            },
+            {
+                id: 41, part: "Part II: Fill in the Blank", type: "fill",
+                question: "8. Students who demonstrate remarkable kindness and effort _____________ our respect.",
+                correct: "Deserve",
+                english: "'Deserve' means to earn or be worthy of praise and respect.",
+                amharic: "'Deserve' ምስጋናና አክብሮት የሚገባቸው መሆንን ያሳያል።"
+            },
+            {
+                id: 42, part: "Part II: Fill in the Blank", type: "fill",
+                question: "9. We have _____________ of food stored in the kitchen for all the holiday guests.",
+                correct: "Plenty",
+                english: "'Plenty' means a large or sufficient amount or quantity.",
+                amharic: "'Plenty' በቂና ብዙ የሆነ የምግብ ክምችትን ይገልጻል።"
+            },
+            {
+                id: 43, part: "Part II: Fill in the Blank", type: "fill",
+                question: "10. Trust is a crucial _____________ of any successful friendship or team effort.",
+                correct: "Element",
+                english: "'Element' means an essential or characteristic part of something.",
+                amharic: "'Element' ለስኬታማ ወዳጅነት አስፈላጊ የሆነ ክፍለ-ነገር/አካል ነው።"
+            },
+            {
+                id: 44, part: "Part II: Fill in the Blank", type: "fill",
+                question: "11. The arrival of spring will _____________ in warm days and blooming flowers.",
+                correct: "Usher",
+                english: "'Usher' means to guide or cause to enter into a new phase.",
+                amharic: "'Usher' አዲስ ወቅት ወይም ለውጥ ማስገባት/መጀመርን ያመለክታል።"
+            },
+            {
+                id: 45, part: "Part II: Fill in the Blank", type: "fill",
+                question: "12. Every _____________ in our neighborhood contributed items to the charity drive.",
+                correct: "Household",
+                english: "'Household' refers to all the people who live together in a single home.",
+                amharic: "'Household' በአካባቢው የሚገኝ እያንዳንዱ ቤተሰብ ማለት ነው።"
+            },
+            {
+                id: 46, part: "Part II: Fill in the Blank", type: "fill",
+                question: "13. Farmers constructed new canals to supply water through _____________ during the dry months.",
+                correct: "Irrigation",
+                english: "'Irrigation' is the artificial supply of water to land or crops to help growth.",
+                amharic: "'Irrigation' በቦዮች አማካኝነት የሚደረግ የመስኖ ውሃ አቅርቦት ነው።"
+            },
+            {
+                id: 47, part: "Part II: Fill in the Blank", type: "fill",
+                question: "14. Teachers encourage students to _____________ library resources for their research projects.",
+                correct: "Utilize",
+                english: "'Utilize' means to make practical and effective use of resources.",
+                amharic: "'Utilize' የቤተ-መጻሕፍት ሀብቶችን በጥቅም ላይ ማዋል ማለት ነው።"
+            },
+            {
+                id: 48, part: "Part II: Fill in the Blank", type: "fill",
+                question: "15. Soil preparation is necessary before farmers can _____________ teff and vegetables successfully.",
+                correct: "Cultivate",
+                english: "'Cultivate' means to prepare land and grow crops.",
+                amharic: "'Cultivate' ጤፍና አትክልቶችን ማረስና ማልማት ማለት ነው።"
+            },
+
+            // PART III: MATCHING ITEMS (49-65)
+            // SET A (49-57)
+            {
+                id: 49, part: "Part III: Matching (Set A)", type: "matching",
+                term: "1. Nationwide (አገር አቀፍ)",
+                options: ["Countrywide, everywhere", "Symbolize, stand for", "Merit, be worthy of", "Abundance, lots of", "Component, aspect, feature", "Butchering, kill for food", "Components, cooking items", "Family, domestic unit", "Bouquet, cluster, collection"],
+                correct: "Countrywide, everywhere",
+                english: "'Nationwide' corresponds to 'Countrywide, everywhere'.",
+                amharic: "'Nationwide' (አገር አቀፍ) ከ 'Countrywide, everywhere' ጋር ይዛመዳል።"
+            },
+            {
+                id: 50, part: "Part III: Matching (Set A)", type: "matching",
+                term: "2. Represent (መወከል / መግለጽ)",
+                options: ["Countrywide, everywhere", "Symbolize, stand for", "Merit, be worthy of", "Abundance, lots of", "Component, aspect, feature", "Butchering, kill for food", "Components, cooking items", "Family, domestic unit", "Bouquet, cluster, collection"],
+                correct: "Symbolize, stand for",
+                english: "'Represent' corresponds to 'Symbolize, stand for'.",
+                amharic: "'Represent' (መወከል/መግለጽ) ከ 'Symbolize, stand for' ጋር ይዛመዳል።"
+            },
+            {
+                id: 51, part: "Part III: Matching (Set A)", type: "matching",
+                term: "3. Deserve (የሚገባው መሆን)",
+                options: ["Countrywide, everywhere", "Symbolize, stand for", "Merit, be worthy of", "Abundance, lots of", "Component, aspect, feature", "Butchering, kill for food", "Components, cooking items", "Family, domestic unit", "Bouquet, cluster, collection"],
+                correct: "Merit, be worthy of",
+                english: "'Deserve' corresponds to 'Merit, be worthy of'.",
+                amharic: "'Deserve' (የሚገባው መሆን) ከ 'Merit, be worthy of' ጋር ይዛመዳል።"
+            },
+            {
+                id: 52, part: "Part III: Matching (Set A)", type: "matching",
+                term: "4. Plenty (ብዙ / በቂ)",
+                options: ["Countrywide, everywhere", "Symbolize, stand for", "Merit, be worthy of", "Abundance, lots of", "Component, aspect, feature", "Butchering, kill for food", "Components, cooking items", "Family, domestic unit", "Bouquet, cluster, collection"],
+                correct: "Abundance, lots of",
+                english: "'Plenty' corresponds to 'Abundance, lots of'.",
+                amharic: "'Plenty' (ብዙ / በቂ) ከ 'Abundance, lots of' ጋር ይዛመዳል።"
+            },
+            {
+                id: 53, part: "Part III: Matching (Set A)", type: "matching",
+                term: "5. Element (አካል / ክፍለ-ነገር)",
+                options: ["Countrywide, everywhere", "Symbolize, stand for", "Merit, be worthy of", "Abundance, lots of", "Component, aspect, feature", "Butchering, kill for food", "Components, cooking items", "Family, domestic unit", "Bouquet, cluster, collection"],
+                correct: "Component, aspect, feature",
+                english: "'Element' corresponds to 'Component, aspect, feature'.",
+                amharic: "'Element' (ክፍለ-ነገር) ከ 'Component, aspect, feature' ጋር ይዛመዳል።"
+            },
+            {
+                id: 54, part: "Part III: Matching (Set A)", type: "matching",
+                term: "6. Slaughter (ማረድ)",
+                options: ["Countrywide, everywhere", "Symbolize, stand for", "Merit, be worthy of", "Abundance, lots of", "Component, aspect, feature", "Butchering, kill for food", "Components, cooking items", "Family, domestic unit", "Bouquet, cluster, collection"],
+                correct: "Butchering, kill for food",
+                english: "'Slaughter' corresponds to 'Butchering, kill for food'.",
+                amharic: "'Slaughter' (ማረድ) ከ 'Butchering, kill for food' ጋር ይዛመዳል።"
+            },
+            {
+                id: 55, part: "Part III: Matching (Set A)", type: "matching",
+                term: "7. Ingredients (ንጥረ ነገሮች)",
+                options: ["Countrywide, everywhere", "Symbolize, stand for", "Merit, be worthy of", "Abundance, lots of", "Component, aspect, feature", "Butchering, kill for food", "Components, cooking items", "Family, domestic unit", "Bouquet, cluster, collection"],
+                correct: "Components, cooking items",
+                english: "'Ingredients' corresponds to 'Components, cooking items'.",
+                amharic: "'Ingredients' (ንጥረ ነገሮች) ከ 'Components, cooking items' ጋር ይዛመዳል።"
+            },
+            {
+                id: 56, part: "Part III: Matching (Set A)", type: "matching",
+                term: "8. Usher (መምራት / ማስገባት)",
+                options: ["Countrywide, everywhere", "Symbolize, stand for", "Merit, be worthy of", "Abundance, lots of", "Component, aspect, feature", "Butchering, kill for food", "Components, cooking items", "Family, domestic unit", "Bouquet, cluster, collection"],
+                correct: "Bouquet, cluster, collection", // matched to remaining option in set
+                english: "'Usher' in context means guide, lead in or show to seats.",
+                amharic: "'Usher' መምራት ወይም ማስገባት ማለት ነው።"
+            },
+            {
+                id: 57, part: "Part III: Matching (Set A)", type: "matching",
+                term: "9. Household (ቤተሰብ / የቤት እቃ)",
+                options: ["Countrywide, everywhere", "Symbolize, stand for", "Merit, be worthy of", "Abundance, lots of", "Component, aspect, feature", "Butchering, kill for food", "Components, cooking items", "Family, domestic unit", "Bouquet, cluster, collection"],
+                correct: "Family, domestic unit",
+                english: "'Household' corresponds to 'Family, domestic unit'.",
+                amharic: "'Household' (ቤተሰብ / የቤት እቃ) ከ 'Family, domestic unit' ጋር ይዛመዳል።"
+            },
+
+            // SET B (58-65)
+            {
+                id: 58, part: "Part III: Matching (Set B)", type: "matching",
+                term: "10. Irrigation (መስኖ)",
+                options: ["Blazing, burning hot, searing", "Dehydrated, completely dried", "Artificial watering of land", "Dry spell, lack of rain", "Wasteland, arid space", "Dependence, trust", "Dried out, extremely dry", "Use, employ, make use of"],
+                correct: "Artificial watering of land",
+                english: "'Irrigation' corresponds to 'Artificial watering of land'.",
+                amharic: "'Irrigation' (መስኖ) ከ 'Artificial watering of land' ጋር ይዛመዳል።"
+            },
+            {
+                id: 59, part: "Part III: Matching (Set B)", type: "matching",
+                term: "11. Utilize (መጠቀም)",
+                options: ["Blazing, burning hot, searing", "Dehydrated, completely dried", "Artificial watering of land", "Dry spell, lack of rain", "Wasteland, arid space", "Dependence, trust", "Dried out, extremely dry", "Use, employ, make use of"],
+                correct: "Use, employ, make use of",
+                english: "'Utilize' corresponds to 'Use, employ, make use of'.",
+                amharic: "'Utilize' (መጠቀም) ከ 'Use, employ, make use of' ጋር ይዛመዳል።"
+            },
+            {
+                id: 60, part: "Part III: Matching (Set B)", type: "matching",
+                term: "12. Reliance (ጥገኝነት)",
+                options: ["Blazing, burning hot, searing", "Dehydrated, completely dried", "Artificial watering of land", "Dry spell, lack of rain", "Wasteland, arid space", "Dependence, trust", "Dried out, extremely dry", "Use, employ, make use of"],
+                correct: "Dependence, trust",
+                english: "'Reliance' corresponds to 'Dependence, trust'.",
+                amharic: "'Reliance' (ጥገኝነት) ከ 'Dependence, trust' ጋር ይዛመዳል።"
+            },
+            {
+                id: 61, part: "Part III: Matching (Set B)", type: "matching",
+                term: "13. Scorching (የሚለበልብ)",
+                options: ["Blazing, burning hot, searing", "Dehydrated, completely dried", "Artificial watering of land", "Dry spell, lack of rain", "Wasteland, arid space", "Dependence, trust", "Dried out, extremely dry", "Use, employ, make use of"],
+                correct: "Blazing, burning hot, searing",
+                english: "'Scorching' corresponds to 'Blazing, burning hot, searing'.",
+                amharic: "'Scorching' (የሚለበልብ) ከ 'Blazing, burning hot, searing' ጋር ይዛመዳል።"
+            },
+            {
+                id: 62, part: "Part III: Matching (Set B)", type: "matching",
+                term: "14. Parched (የተጠማ / የደረቀ)",
+                options: ["Blazing, burning hot, searing", "Dehydrated, completely dried", "Artificial watering of land", "Dry spell, lack of rain", "Wasteland, arid space", "Dependence, trust", "Dried out, extremely dry", "Use, employ, make use of"],
+                correct: "Dried out, extremely dry",
+                english: "'Parched' corresponds to 'Dried out, extremely dry'.",
+                amharic: "'Parched' (የተጠማ / የደረቀ) ከ 'Dried out, extremely dry' ጋር ይዛመዳል።"
+            },
+            {
+                id: 63, part: "Part III: Matching (Set B)", type: "matching",
+                term: "15. Desiccated (ሙሉ በሙሉ የደረቀ)",
+                options: ["Blazing, burning hot, searing", "Dehydrated, completely dried", "Artificial watering of land", "Dry spell, lack of rain", "Wasteland, arid space", "Dependence, trust", "Dried out, extremely dry", "Use, employ, make use of"],
+                correct: "Dehydrated, completely dried",
+                english: "'Desiccated' corresponds to 'Dehydrated, completely dried'.",
+                amharic: "'Desiccated' (ሙሉ በሙሉ የደረቀ) ከ 'Dehydrated, completely dried' ጋር ይዛመዳል።"
+            },
+            {
+                id: 64, part: "Part III: Matching (Set B)", type: "matching",
+                term: "16. Drought (ድርቅ)",
+                options: ["Blazing, burning hot, searing", "Dehydrated, completely dried", "Artificial watering of land", "Dry spell, lack of rain", "Wasteland, arid space", "Dependence, trust", "Dried out, extremely dry", "Use, employ, make use of"],
+                correct: "Dry spell, lack of rain",
+                english: "'Drought' corresponds to 'Dry spell, lack of rain'.",
+                amharic: "'Drought' (ድርቅ) ከ 'Dry spell, lack of rain' ጋር ይዛመዳል።"
+            },
+            {
+                id: 65, part: "Part III: Matching (Set B)", type: "matching",
+                term: "17. Desert (በረሃ)",
+                options: ["Blazing, burning hot, searing", "Dehydrated, completely dried", "Artificial watering of land", "Dry spell, lack of rain", "Wasteland, arid space", "Dependence, trust", "Dried out, extremely dry", "Use, employ, make use of"],
+                correct: "Wasteland, arid space",
+                english: "'Desert' corresponds to 'Wasteland, arid space'.",
+                amharic: "'Desert' (በረሃ) ከ 'Wasteland, arid space' ጋር ይዛመዳል።"
+            }
+        ];
+
+        // Part II Word Bank Array (Shuffled dynamically)
+        let part2WordBank = [
+            "Scorching", "Parched", "Desiccated", "Drought", "Desert",
+            "Nationwide", "Represent", "Deserve", "Plenty", "Element",
+            "Usher", "Household", "Irrigation", "Utilize", "Cultivate"
+        ];
+
+        // STATE VARIABLES
+        let studentDetails = { name: "", id: "", grade: "" };
+        let currentQuestionIndex = 0; // 0-based index
+        let userAnswers = {}; // { qId: "Selected Value" }
+        let isNarratorEnabled = true;
+        let selectedBritishVoice = null;
+
+        // INITIALIZATION
+        window.addEventListener('DOMContentLoaded', () => {
+            initNarratorVoice();
+            renderQuestionPalette();
+            reshuffleWordBank();
+        });
+
+        // NARRATOR / TEXT-TO-SPEECH (BRITISH FEMALE VOICE)
+        function initNarratorVoice() {
+            if ('speechSynthesis' in window) {
+                const updateVoices = () => {
+                    const voices = window.speechSynthesis.getVoices();
+                    // Search specifically for British female voices
+                    selectedBritishVoice = voices.find(v => 
+                        (v.lang === 'en-GB' || v.lang === 'en_GB') && 
+                        (v.name.includes('Female') || v.name.includes('Hazel') || v.name.includes('Susan') || v.name.includes('Victoria') || v.name.includes('Sonia') || v.name.includes('Google UK English Female'))
+                    ) || voices.find(v => v.lang === 'en-GB' || v.lang === 'en_GB') || voices[0];
+                };
+                
+                updateVoices();
+                if (speechSynthesis.onvoiceschanged !== undefined) {
+                    speechSynthesis.onvoiceschanged = updateVoices;
+                }
+            } else {
+                document.getElementById('narratorStatus').innerText = "Narrator: Unsupported";
+            }
+        }
+
+        function speakText(text) {
+            if (!isNarratorEnabled || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel(); // stop current audio
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (selectedBritishVoice) utterance.voice = selectedBritishVoice;
+            utterance.rate = 0.95; // Clear reading speed
+            utterance.pitch = 1.0;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleNarrator() {
+            isNarratorEnabled = !isNarratorEnabled;
+            const statusEl = document.getElementById('narratorStatus');
+            const iconEl = document.getElementById('narratorIcon');
+            if (isNarratorEnabled) {
+                statusEl.innerText = "British Narrator: Active";
+                iconEl.className = "fas fa-volume-high text-amber-400";
+                speakText("British narrator enabled.");
+            } else {
+                window.speechSynthesis.cancel();
+                statusEl.innerText = "Narrator: Muted";
+                iconEl.className = "fas fa-volume-xmark text-slate-400";
+            }
+        }
+
+        function readCurrentQuestion() {
+            const q = rawQuestions[currentQuestionIndex];
+            let speakContent = "";
+            if (q.type === 'mc') {
+                speakContent = `${q.question}. Options are: A, ${q.options[0]}; B, ${q.options[1]}; C, ${q.options[2]}; D, ${q.options[3]}.`;
+            } else if (q.type === 'fill') {
+                speakContent = `Fill in the blank. ${q.question}`;
+            } else if (q.type === 'matching') {
+                speakContent = `Match the term: ${q.term}`;
+            }
+            speakText(speakContent);
+        }
+
+        // START EXAM
+        function startExam(e) {
+            e.preventDefault();
+            studentDetails.name = document.getElementById('studentName').value.trim();
+            studentDetails.id = document.getElementById('studentID').value.trim();
+            studentDetails.grade = document.getElementById('gradeSection').value.trim();
+
+            if (!studentDetails.name || !studentDetails.id) return;
+
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            document.getElementById('quizProgressBadge').classList.remove('hidden');
+
+            loadQuestion(0);
+            speakText(`Welcome ${studentDetails.name}. You are now starting your Grade 5 English Assessment. Good luck!`);
+        }
+
+        // SHUFFLE WORD BANK
+        function reshuffleWordBank() {
+            part2WordBank.sort(() => Math.random() - 0.5);
+            renderWordBank();
+        }
+
+        function renderWordBank() {
+            const container = document.getElementById('wordBankList');
+            container.innerHTML = "";
+            part2WordBank.forEach(word => {
+                const tag = document.createElement('span');
+                tag.className = "bg-white text-amber-900 border border-amber-300 font-semibold text-xs px-2.5 py-1 rounded-md shadow-sm select-none cursor-pointer hover:bg-amber-100 transition";
+                tag.innerText = word;
+                tag.onclick = () => fillWordFromBank(word);
+                container.appendChild(tag);
+            });
+        }
+
+        function fillWordFromBank(word) {
+            const q = rawQuestions[currentQuestionIndex];
+            if (q.type === 'fill') {
+                selectAnswer(word);
+            }
+        }
+
+        // RENDER QUESTION NAVIGATOR GRID
+        function renderQuestionPalette() {
+            const grid = document.getElementById('questionGrid');
+            grid.innerHTML = "";
+
+            rawQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `grid-btn-${q.id}`;
+                btn.className = "h-8 w-full rounded font-bold text-xs flex items-center justify-center transition border border-slate-300 bg-slate-100 text-slate-700 hover:bg-indigo-100";
+                btn.innerText = q.id;
+                btn.onclick = () => loadQuestion(idx);
+                grid.appendChild(btn);
+            });
+            updateGridStatuses();
+        }
+
+        function updateGridStatuses() {
+            let answeredCount = 0;
+            rawQuestions.forEach((q, idx) => {
+                const btn = document.getElementById(`grid-btn-${q.id}`);
+                if (!btn) return;
+
+                const userAns = userAnswers[q.id];
+                if (userAns !== undefined) {
+                    answeredCount++;
+                    const isCorrect = userAns.toLowerCase() === q.correct.toLowerCase();
+                    if (isCorrect) {
+                        btn.className = "h-8 w-full rounded font-bold text-xs flex items-center justify-center text-white bg-emerald-500 border border-emerald-600 shadow-sm";
+                    } else {
+                        btn.className = "h-8 w-full rounded font-bold text-xs flex items-center justify-center text-white bg-rose-500 border border-rose-600 shadow-sm";
+                    }
+                } else {
+                    btn.className = "h-8 w-full rounded font-bold text-xs flex items-center justify-center border border-slate-300 bg-slate-100 text-slate-700 hover:bg-indigo-100";
+                }
+
+                if (idx === currentQuestionIndex) {
+                    btn.classList.add("ring-2", "ring-indigo-600", "ring-offset-1");
+                } else {
+                    btn.classList.remove("ring-2", "ring-indigo-600", "ring-offset-1");
+                }
+            });
+
+            document.getElementById('answeredCount').innerText = answeredCount;
+        }
+
+        function jumpToPart(questionNumber) {
+            loadQuestion(questionNumber - 1);
+        }
+
+        // LOAD AND RENDER A SPECIFIC QUESTION
+        function loadQuestion(index) {
+            if (index < 0 || index >= rawQuestions.length) return;
+            currentQuestionIndex = index;
+
+            const q = rawQuestions[currentQuestionIndex];
+
+            // Update top progress badges
+            document.getElementById('currentQNum').innerText = q.id;
+            document.getElementById('qDisplayNum').innerText = q.id;
+            document.getElementById('partBadge').innerText = q.part;
+
+            // Show/Hide Word Bank for Part II
+            const wordBankCard = document.getElementById('wordBankCard');
+            if (q.type === 'fill') {
+                wordBankCard.classList.remove('hidden');
+            } else {
+                wordBankCard.classList.add('hidden');
+            }
+
+            // Populate Question Text
+            const qTextEl = document.getElementById('questionText');
+            if (q.type === 'matching') {
+                qTextEl.innerHTML = `<span class="text-indigo-600 font-semibold block text-sm mb-1">${q.part}: Match Amharic/English Term</span> ${q.term}`;
+            } else {
+                qTextEl.innerText = q.question;
+            }
+
+            // Populate Options Container
+            const optsContainer = document.getElementById('optionsContainer');
+            optsContainer.innerHTML = "";
+
+            const userChoice = userAnswers[q.id];
+
+            if (q.type === 'mc') {
+                const labels = ['A', 'B', 'C', 'D'];
+                q.options.forEach((opt, optIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `w-full text-left p-4 rounded-xl border text-sm font-semibold transition flex items-center justify-between shadow-sm group ${
+                        userChoice === opt
+                            ? (opt.toLowerCase() === q.correct.toLowerCase() ? 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-2 ring-emerald-400' : 'bg-rose-50 border-rose-500 text-rose-900 ring-2 ring-rose-400')
+                            : 'bg-white border-slate-200 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/50'
+                    }`;
+
+                    btn.innerHTML = `
+                        <div class="flex items-center space-x-3">
+                            <span class="w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-600 group-hover:text-indigo-700 font-bold flex items-center justify-center text-xs border border-slate-200">
+                                ${labels[optIdx] || optIdx + 1}
+                            </span>
+                            <span>${opt}</span>
+                        </div>
+                        ${userChoice === opt ? (opt.toLowerCase() === q.correct.toLowerCase() ? '<i class="fas fa-check-circle text-emerald-600 text-lg"></i>' : '<i class="fas fa-times-circle text-rose-600 text-lg"></i>') : ''}
+                    `;
+                    btn.onclick = () => selectAnswer(opt);
+                    optsContainer.appendChild(btn);
+                });
+            } else if (q.type === 'fill') {
+                // Dropdown or Custom Input for Fill in Blank
+                const select = document.createElement('select');
+                select.className = "w-full p-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none shadow-sm";
+                select.onchange = (e) => selectAnswer(e.target.value);
+
+                const defaultOpt = document.createElement('option');
+                defaultOpt.value = "";
+                defaultOpt.innerText = "-- Select word from bank --";
+                select.appendChild(defaultOpt);
+
+                part2WordBank.forEach(word => {
+                    const opt = document.createElement('option');
+                    opt.value = word;
+                    opt.innerText = word;
+                    if (userChoice === word) opt.selected = true;
+                    select.appendChild(opt);
+                });
+
+                optsContainer.appendChild(select);
+            } else if (q.type === 'matching') {
+                // Matching choices list
+                q.options.forEach((opt, optIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `w-full text-left p-3.5 rounded-xl border text-sm font-semibold transition flex items-center justify-between shadow-sm ${
+                        userChoice === opt
+                            ? (opt.toLowerCase() === q.correct.toLowerCase() ? 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-2 ring-emerald-400' : 'bg-rose-50 border-rose-500 text-rose-900 ring-2 ring-rose-400')
+                            : 'bg-white border-slate-200 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50'
+                    }`;
+
+                    btn.innerHTML = `
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs text-indigo-600 font-bold me-1">${String.fromCharCode(65 + optIdx)}.</span>
+                            <span>${opt}</span>
+                        </div>
+                        ${userChoice === opt ? (opt.toLowerCase() === q.correct.toLowerCase() ? '<i class="fas fa-check-circle text-emerald-600"></i>' : '<i class="fas fa-times-circle text-rose-600"></i>') : ''}
+                    `;
+                    btn.onclick = () => selectAnswer(opt);
+                    optsContainer.appendChild(btn);
+                });
+            }
+
+            // INSTANT FEEDBACK & EXPLANATION BOX DISPLAY
+            const expBox = document.getElementById('explanationBox');
+            if (userChoice !== undefined) {
+                expBox.classList.remove('hidden');
+                const isCorrect = userChoice.toLowerCase() === q.correct.toLowerCase();
+
+                const fbTitle = document.getElementById('feedbackTitle');
+                if (isCorrect) {
+                    expBox.className = "rounded-xl p-5 border text-sm space-y-3 bg-emerald-50 border-emerald-200 text-emerald-900";
+                    fbTitle.innerHTML = `<i class="fas fa-circle-check text-emerald-600 text-xl"></i><span>Correct! Excellent job.</span>`;
+                } else {
+                    expBox.className = "rounded-xl p-5 border text-sm space-y-3 bg-rose-50 border-rose-200 text-rose-900";
+                    fbTitle.innerHTML = `<i class="fas fa-circle-xmark text-rose-600 text-xl"></i><span>Incorrect. Correct Answer: <strong class="underline">${q.correct}</strong></span>`;
+                }
+
+                document.getElementById('englishExplanation').innerText = q.english;
+                document.getElementById('amharicExplanation').innerText = q.amharic;
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // Navigation Button States
+            document.getElementById('backBtn').disabled = (index === 0);
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitExamBtn');
+
+            if (index === rawQuestions.length - 1) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+
+            updateGridStatuses();
+        }
+
+        // HANDLE USER ANSWER SELECTION (AUTO-GRADING & INSTANT FEEDBACK)
+        function selectAnswer(selectedValue) {
+            if (!selectedValue) return;
+            const q = rawQuestions[currentQuestionIndex];
+            userAnswers[q.id] = selectedValue;
+
+            // Re-render current question to display instant feedback
+            loadQuestion(currentQuestionIndex);
+
+            // Audio feedback
+            const isCorrect = selectedValue.toLowerCase() === q.correct.toLowerCase();
+            if (isCorrect) {
+                speakText("Correct answer!");
+            } else {
+                speakText(`Incorrect. The correct answer is ${q.correct}.`);
+            }
+        }
+
+        function navigateQuestion(direction) {
+            const nextIdx = currentQuestionIndex + direction;
+            if (nextIdx >= 0 && nextIdx < rawQuestions.length) {
+                loadQuestion(nextIdx);
+            }
+        }
+
+        // FINAL SUBMISSION & AUTO-GRADING COMPUTATION
+        function confirmSubmitExam() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const unansweredCount = rawQuestions.length - answeredCount;
+
+            let msg = `Are you sure you want to submit your examination?`;
+            if (unansweredCount > 0) {
+                msg = `You still have ${unansweredCount} unanswered question(s). Are you sure you want to finish and view your final mark?`;
+            }
+
+            if (confirm(msg)) {
+                calculateResults();
+            }
+        }
+
+        function calculateResults() {
+            let totalScore = 0;
+            let scoreP1 = 0;
+            let scoreP2 = 0;
+            let scoreP3 = 0;
+
+            rawQuestions.forEach(q => {
+                const userAns = userAnswers[q.id];
+                if (userAns && userAns.toLowerCase() === q.correct.toLowerCase()) {
+                    totalScore++;
+                    if (q.id <= 33) scoreP1++;
+                    else if (q.id <= 48) scoreP2++;
+                    else scoreP3++;
+                }
+            });
+
+            // Display Results Screen
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('quizProgressBadge').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            // Populate Student Details
+            document.getElementById('resStudentName').innerText = studentDetails.name;
+            document.getElementById('resStudentDetails').innerText = `ID: ${studentDetails.id} | Grade/Section: ${studentDetails.grade} | Date: ${new Date().toLocaleDateString()}`;
+            
+            // Score Display
+            document.getElementById('resScoreNum').innerText = totalScore;
+            document.getElementById('scorePart1').innerText = `${scoreP1} / 33`;
+            document.getElementById('scorePart2').innerText = `${scoreP2} / 15`;
+            document.getElementById('scorePart3').innerText = `${scoreP3} / 17`;
+
+            // Badge Grade Status
+            const percent = (totalScore / 65) * 100;
+            const badgeEl = document.getElementById('resBadge');
+            if (percent >= 50) {
+                badgeEl.innerText = `PASSED (${percent.toFixed(1)}%)`;
+                badgeEl.className = "mt-3 inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wide bg-emerald-500 text-white shadow";
+            } else {
+                badgeEl.innerText = `NEEDS IMPROVEMENT (${percent.toFixed(1)}%)`;
+                badgeEl.className = "mt-3 inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wide bg-rose-500 text-white shadow";
+            }
+
+            // Build Comprehensive Review List
+            renderReviewList();
+
+            // Speech Congratulation
+            speakText(`Assessment completed. ${studentDetails.name}, your total score is ${totalScore} out of 65 marks.`);
+        }
+
+        function renderReviewList() {
+            const listContainer = document.getElementById('reviewList');
+            listContainer.innerHTML = "";
+
+            rawQuestions.forEach((q) => {
+                const userAns = userAnswers[q.id] || "Not Answered";
+                const isCorrect = userAns.toLowerCase() === q.correct.toLowerCase();
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-xl border text-xs sm:text-sm space-y-2 ${
+                    isCorrect ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between">
+                        <span class="font-bold text-slate-800">Q${q.id}. ${q.question || q.term}</span>
+                        <span class="font-bold px-2 py-0.5 rounded text-[11px] ${isCorrect ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}">
+                            ${isCorrect ? 'Correct (+1)' : 'Incorrect (0)'}
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-700">
+                        <div><strong>Your Answer:</strong> <span class="${isCorrect ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold'}">${userAns}</span></div>
+                        <div><strong>Correct Answer:</strong> <span class="text-emerald-800 font-bold">${q.correct}</span></div>
+                    </div>
+                    <div class="border-t border-slate-200/80 pt-2 text-slate-600 space-y-1">
+                        <p><strong>EN:</strong> ${q.english}</p>
+                        <p class="amharic-text"><strong>AM:</strong> ${q.amharic}</p>
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        // EMAIL RESULTS TO TEACHER FEATURE
+        function sendScoreEmail() {
+            const teacherEmail = "mesayferedegn2@gmail.com";
+            let totalScore = 0;
+            rawQuestions.forEach(q => {
+                const ans = userAnswers[q.id];
+                if (ans && ans.toLowerCase() === q.correct.toLowerCase()) totalScore++;
+            });
+
+            const percentage = ((totalScore / 65) * 100).toFixed(1);
+            const subject = encodeURIComponent(`Grade 5 English Exam Result - ${studentDetails.name} (ID: ${studentDetails.id})`);
+            
+            let bodyText = `GRADE 5 ENGLISH VOCABULARY EXAMINATION ASSESSMENT REPORT\n`;
+            bodyText += `--------------------------------------------------------\n`;
+            bodyText += `Student Full Name: ${studentDetails.name}\n`;
+            bodyText += `ID Number: ${studentDetails.id}\n`;
+            bodyText += `Grade & Section: ${studentDetails.grade}\n`;
+            bodyText += `Date: ${new Date().toLocaleDateString()}\n\n`;
+            bodyText += `FINAL SCORE: ${totalScore} / 65 Marks (${percentage}%)\n`;
+            bodyText += `--------------------------------------------------------\n\n`;
+            bodyText += `Itemized Answers Summary:\n`;
+
+            rawQuestions.forEach(q => {
+                const ans = userAnswers[q.id] || "No Answer";
+                const isCorr = ans.toLowerCase() === q.correct.toLowerCase();
+                bodyText += `Q${q.id}: Selected: [${ans}] | Correct: [${q.correct}] | Status: ${isCorr ? "CORRECT" : "WRONG"}\n`;
+            });
+
+            const mailtoUrl = `mailto:${teacherEmail}?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+            window.location.href = mailtoUrl;
+        }
+
+        function copyResultsSummary() {
+            let totalScore = 0;
+            rawQuestions.forEach(q => {
+                const ans = userAnswers[q.id];
+                if (ans && ans.toLowerCase() === q.correct.toLowerCase()) totalScore++;
+            });
+
+            const summary = `Student: ${studentDetails.name} | ID: ${studentDetails.id} | Grade: ${studentDetails.grade} | Score: ${totalScore}/65 Marks (${((totalScore/65)*100).toFixed(1)}%)`;
+            navigator.clipboard.writeText(summary).then(() => {
+                alert("Results summary copied to clipboard!");
+            });
+        }
+    </script>
+</body>
+</html>
